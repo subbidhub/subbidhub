@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SubBid Hub — Join as a Subcontractor</title>
+  <meta name="description" content="Join SubBid Hub. Projects come to you by trade & ZIP. One simple monthly plan. Cancel anytime.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.svg" alt="" class="logo">
+        <span>SubBid Hub</span>
+      </a>
+      <nav class="menu">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Results</a>
+        <a href="#join" class="btn btn-primary small">Start Free Trial</a>
+      </nav>
+      <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Projects come to you.<br><span class="accent">Bid in one click.</span></h1>
+          <p class="lead">Set your trade & ZIPs. We’ll send matching GC projects. No pay‑per‑lead — just a simple monthly plan.</p>
+          <div class="cta-row">
+            <a href="#join" class="btn btn-primary">Start Free Trial</a>
+            <a href="#pricing" class="btn btn-outline">See Plans</a>
+          </div>
+          <ul class="trust">
+            <li>Verified subs</li>
+            <li>Priority alerts (Pro+)</li>
+            <li>Cancel anytime</li>
+          </ul>
+        </div>
+
+        <div class="hero-card" id="join">
+          <div class="glass card">
+            <div class="card-head">
+              <div>
+                <h3>Join SubBid Hub</h3>
+                <p class="muted">Tell us your trade and service area.</p>
+              </div>
+              <div class="badge">Sub</div>
+            </div>
+
+            <!-- Native form (auto-enables when entry IDs exist in config.js) -->
+            <form id="subForm" class="native hidden">
+              <div class="grid">
+                <label>Company Name<input data-field="SUB_COMPANY" required></label>
+                <label>Trade<input data-field="SUB_TRADE" required></label>
+              </div>
+              <div class="grid">
+                <label>Service ZIP(s)<input data-field="SUB_ZIPS" placeholder="77033, 77051, ..." required></label>
+                <label>Crew Size<input data-field="SUB_CREW" type="number" min="1" required></label>
+              </div>
+              <label>License/Insurance URL (optional)<input data-field="SUB_DOCS" placeholder="Link to COI/License"></label>
+              <label>Contact Email<input type="email" data-field="SUB_EMAIL" required></label>
+              <button class="btn btn-primary full" type="submit">Start Free Trial</button>
+              <p class="form-note">No credit card required to start. Upgrade anytime.</p>
+            </form>
+
+            <!-- Iframe fallback (live now) -->
+            <div class="iframe-wrap" id="subIframeWrap">
+              <iframe id="subFrame" src="" loading="lazy"></iframe>
+            </div>
+            <p class="fine">Native (no‑iframe) auto‑enables once you add field IDs in <code>config.js</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="step"><div class="step-badge">1</div><h4>Tell us your trade & ZIPs</h4><p>Create your profile once. We match by trade and area.</p></div>
+          <div class="step"><div class="step-badge">2</div><h4>Get instant alerts</h4><p>Matching projects hit your inbox within minutes.</p></div>
+          <div class="step"><div class="step-badge">3</div><h4>One‑click bid</h4><p>Reply with price & availability. No endless forms.</p></div>
+          <div class="step"><div class="step-badge">4</div><h4>Win more jobs</h4><p>Focus on work, not chasing leads.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="container">
+        <h2>Pricing</h2>
+        <p class="muted">Simple monthly plans. Cancel anytime.</p>
+        <div class="plan-grid">
+          <div class="plan">
+            <h3>Basic</h3>
+            <div class="price">$49<span>/mo</span></div>
+            <ul><li>Up to 10 bids/month</li><li>Email alerts</li><li>Profile page</li></ul>
+            <a class="btn btn-primary full plan-btn" data-plan="BASIC" target="_blank" rel="noopener">Choose Basic</a>
+          </div>
+          <div class="plan featured">
+            <div class="flag">Most Popular</div>
+            <h3>Pro</h3>
+            <div class="price">$99<span>/mo</span></div>
+            <ul><li>Unlimited bids</li><li>Priority alerts</li><li>Featured profile</li></ul>
+            <a class="btn btn-primary full plan-btn" data-plan="PRO" target="_blank" rel="noopener">Choose Pro</a>
+          </div>
+          <div class="plan">
+            <h3>Premium</h3>
+            <div class="price">$199<span>/mo</span></div>
+            <ul><li>Unlimited bids</li><li>Top placement</li><li>Early access</li></ul>
+            <a class="btn btn-primary full plan-btn" data-plan="PREMIUM" target="_blank" rel="noopener">Choose Premium</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+      <div class="container">
+        <h2>Results from early subs</h2>
+        <div class="t-grid">
+          <div class="t-card"><p class="quote">“First week on SubBid Hub and we booked a $22k rough‑in.”</p><div class="t-meta"><div class="avatar"></div><div><strong>Metro Electric</strong><br><span>Electrical — Houston</span></div></div></div>
+          <div class="t-card"><p class="quote">“Alerts are on point. We only see work in our ZIPs.”</p><div class="t-meta"><div class="avatar"></div><div><strong>Bayou Plumbing</strong><br><span>Plumbing — Pasadena</span></div></div></div>
+          <div class="t-card"><p class="quote">“One click to bid saves us hours every week.”</p><div class="t-meta"><div class="avatar"></div><div><strong>Lone Star HVAC</strong><br><span>HVAC — Katy</span></div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#"><img src="assets/logo.svg" class="logo" alt=""><span>SubBid Hub</span></a>
+      <div class="foot-links"><a href="mailto:hello@subbidhub.com">hello@subbidhub.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

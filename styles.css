@@ -1,0 +1,65 @@
+:root{
+  --bg:#0b1020; --panel:rgba(12,18,36,.7); --card:#0f172a; --border:#1e293b;
+  --text:#e6edf3; --muted:#92a3b4; --accent:#22c55e; --accent2:#0ea5e9; --shadow:0 12px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 20% -10%,rgba(34,197,94,.15),transparent),radial-gradient(1000px 500px at 110% 10%,rgba(14,165,233,.12),transparent),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;background:rgba(10,16,32,.65);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:50}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{width:28px;height:28px}
+.menu{display:flex;gap:18px;align-items:center}
+.menu a{color:var(--muted)}
+.hamburger{display:none;background:none;border:0;color:var(--text);font-size:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);padding:12px 16px;border-radius:14px;box-shadow:var(--shadow);transition:.18s}
+.btn:hover{transform:translateY(-1px)}
+.btn.small{padding:8px 12px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#16a34a);border-color:transparent;color:#05160a;font-weight:800}
+.btn-outline{background:transparent;color:#var(--text)}
+.btn.full{width:100%}
+.hero{padding:86px 0 36px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.hero h1{font-size:46px;line-height:1.05;margin:0 0 10px}
+.lead{color:var(--muted);font-size:18px}
+.cta-row{display:flex;gap:12px;margin:18px 0 6px}
+.trust{display:flex;gap:16px;color:var(--muted);flex-wrap:wrap;margin-top:10px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.badge{background:var(--accent2);color:#00131b;font-weight:800;padding:4px 10px;border-radius:999px;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:14px;color:var(--muted);margin:8px 0 6px}
+input,textarea{width:100%;padding:12px 12px;border-radius:10px;border:1px solid var(--border);background:#0a1221;color:var(--text)}
+.form-note{color:var(--muted);font-size:12px}
+.fine{color:var(--muted);font-size:12px;margin-top:6px}
+.how{padding:48px 0}
+.how h2,.pricing h2{margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--border);padding:16px;border-radius:14px}
+.step-badge{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#052812;font-weight:800;margin-bottom:8px}
+.pricing{padding:48px 0}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0 10px}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;position:relative}
+.plan .price{font-size:28px;font-weight:800;margin:6px 0}
+.plan .price span{font-size:14px;color:var(--muted)}
+.plan.featured{outline:2px solid var(--accent)}
+.flag{position:absolute;top:12px;right:12px;background:#0ea5e9;color:#00131b;font-weight:800;padding:4px 10px;border-radius:999px;font-size:12px}
+.testimonials{padding:44px 0}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.t-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.quote{font-size:16px}
+.t-meta{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#1f2937}
+.footer{padding:24px 0;border-top:1px solid var(--border);color:var(--muted)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between}
+.iframe-wrap{position:relative;width:100%;height:520px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0a1221}
+.iframe-wrap iframe{width:100%;height:100%;border:0}
+.native.hidden{display:none}
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .t-grid{grid-template-columns:1fr}
+  .menu{display:none}
+  .hamburger{display:block}
+}
